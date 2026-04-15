@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Vaishnavi Wagh Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+ font-family:'Patrick Hand', cursive;
+}
+
+body{
+ background:#fdfcf7;
+ color:#222;
+}
+
+/* Notebook lines */
+body::before{
+ content:"";
+ position:fixed;
+ width:100%;
+ height:100%;
+ background:repeating-linear-gradient(
+  to bottom,
+  #fdfcf7,
+  #fdfcf7 28px,
+  #dbeafe 29px
+ );
+ z-index:-1;
+}
+
+/* NAV */
+nav{
+ display:flex;
+ justify-content:space-between;
+ padding:15px 30px;
+ border-bottom:3px dashed black;
+ background:#fff;
+}
+
+nav ul{
+ display:flex;
+ gap:20px;
+ list-style:none;
+}
+
+nav ul li{
+ cursor:pointer;
+}
+
+/* HERO */
+.hero{
+ text-align:center;
+ padding:50px;
+}
+
+.hero img{
+ width:140px;
+ border-radius:30%;
+ 
+}
+
+.hero h1{
+ font-size:32px;
+}
+
+.typing{
+ color:#ff5733;
+ font-weight:bold;
+}
+
+/* SECTION */
+.section{
+ padding:40px;
+ text-align:center;
+}
+
+.container{
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+}
+
+/* CARD */
+.card{
+ width:280px;
+ margin:20px;
+ padding:20px;
+ border:2px solid black;
+ border-radius:20px;
+ background:#fff;
+ box-shadow:6px 6px 0px black;
+ transition:0.3s;
+}
+
+.card:hover{
+ transform:rotate(-2deg) scale(1.05);
+}
+
+h2{
+ margin-bottom:15px;
+ text-decoration:underline;
+}
+
+/* BUTTON */
+button{
+ padding:6px 12px;
+ border:2px solid black;
+ background:#ffe066;
+ border-radius:10px;
+ cursor:pointer;
+ margin-top:10px;
+}
+
+/* CONTACT */
+.contact p{
+ margin:8px 0;
+}
+
+/* FOOTER */
+footer{
+ text-align:center;
+ padding:20px;
+ border-top:3px dashed black;
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+<h2>🌼 Vaishnavi</h2>
+<ul>
+<li onclick="scrollToSection('about')">About</li>
+<li onclick="scrollToSection('skills')">Skills</li>
+<li onclick="scrollToSection('projects')">Projects</li>
+<li onclick="scrollToSection('contact')">Contact</li>
+</ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+<img src="ChatGPT Image Apr 15, 2026, 05_19_28 PM.png"> <!-- 🔥 YOUR STICKER IMAGE -->
+
+<h1>Vaishnavi Parasram Wagh</h1>
+<h2>I am <span class="typing"></span></h2>
+
+<button onclick="window.open('resume.jpeg')">Download Resume</button>
+</section>
+<!-- ABOUT -->
+<section class="section" id="about">
+<h2>📒 About Me</h2>
+<p>
+BCA student | Full Stack Developer | IoT Enthusiast  
+Passionate about building smart systems and modern web applications.<br>
+<b>I am actively looking for internship opportunities to kickstart my career in the IT industry.</b>
+</p>
+</section>
+
+<!-- SKILLS -->
+<section class="section" id="skills">
+<h2>🛠 Skills</h2>
+
+<div class="container">
+
+<div class="card">💻 HTML / CSS / JS</div>
+<div class="card">⚙️ C / C++</div>
+<div class="card">☕ Java</div>
+<div class="card">📡 IoT (ESP32)</div>
+
+</div>
+</section>
+
+<!-- PROJECTS -->
+<section class="section" id="projects">
+<h2>🚀 Projects</h2>
+
+<div class="container">
+
+<div class="card">
+<h3>🛒 Auto Billing Trolley</h3>
+<p>Smart shopping system using sensors & microcontroller</p>
+<p>Tech: C, IoT</p>
+<button>Live Demo</button>
+</div>
+
+<div class="card">
+<h3>🎬 NightFlicks</h3>
+<p>Movie streaming website UI</p>
+<p>Tech: HTML, CSS, JS</p>
+<button>Live Demo</button>
+</div>
+
+<div class="card">
+<h3>🔥 LPG Monitor</h3>
+<p>Gas level detection using IoT</p>
+<p>Tech: ESP32, HX711</p>
+<button>Live Demo</button>
+</div>
+
+</div>
+</section>
+
+<!-- CONTACT -->
+<section class="section contact" id="contact">
+<h2>📞 Contact</h2>
+
+<p>📧 Email: waghvaishnavi70@gmail.com</p>
+<p>📱 Phone: +91 7498392047</p>
+<p>🔗 LinkedIn:
+<a href="https://www.linkedin.com/in/vaishnavi-wagh-17a538339" target="_blank">
+Click Here
+</a>
+</p>
+
+</section>
+
+<footer>
+<p>© 2026 Vaishnavi Wagh ✨</p>
+</footer>
+
+<script>
+
+// typing effect
+const text=["Full Stack Developer","IoT Enthusiast","BCA Student"];
+let i=0,j=0,cur="",del=false;
+
+function type(){
+ cur=text[i];
+ document.querySelector('.typing').innerHTML=cur.substring(0,j);
+
+ if(!del && j++===cur.length){
+  del=true;
+  setTimeout(type,1000);
+  return;
+ }
+
+ if(del && j--===0){
+  del=false;
+  i=(i+1)%text.length;
+ }
+
+ setTimeout(type,del?50:100);
+}
+type();
+
+// scroll
+function scrollToSection(id){
+ document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+
+</script>
+
+</body>
+</html>
